@@ -12,9 +12,6 @@
 
 */
 
-import { fetchBinance } from '../lib/binance.mjs'
-import { daysBetween } from '../lib/date.mjs'
-
 console.log('[bin/sync-binance] getTimezoneOffset', new Date().getTimezoneOffset())
 console.log('[bin/sync-binance] toLocaleTimeString', new Date().toLocaleString('it-IT'))
 console.log('[bin/sync-binance] toJSON', new Date().toJSON())
@@ -45,12 +42,3 @@ console.log('[bin/sync-binance] toJSON', new Date().toJSON())
 // todo:
 // before you fetch (or initiate) a cache file, make sure the file does not exist already.
 // in this procedure create the file backwards, start from yesterday and prepend until headers or simply no headers.
-
-function previousDay (date) {
-  const yesterday = new Date(date)
-
-  yesterday.setHours(0, 0, 0, 0)
-  yesterday.setDate(yesterday.getDate() - 1)
-
-  return yesterday
-}
