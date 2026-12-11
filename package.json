@@ -16,6 +16,8 @@
     "build-coinbase-history": "node bin/build-coinbase-history.mjs",
     "build-coinbase-intervals": "node bin/build-coinbase-intervals.mjs",
     "build-coinbase-shallow": "node bin/build-coinbase-shallow.mjs",
+    "lint": "npm run lint:js && npm run lint:openapi",
+    "lint:js": "eslint .",
     "lint:openapi": "redocly lint www/api/openapi.yml",
     "lcov": "node --test --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=95 --test-coverage-functions=95 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info",
     "test": "node --test",
@@ -23,16 +25,11 @@
   },
   "author": "Ivo von Putzer Reibegg <ivo.putzer@gmail.com> (https://github.com/ivoputzer)",
   "license": "MIT",
-  "standard": {
-    "ignore": [
-      "data",
-      "www"
-    ]
-  },
   "devDependencies": {
     "@redocly/cli": "^2.91.0",
-    "serve": "^14.2.3",
-    "standard": "^17.1.2"
+    "eslint": "^10.17.0",
+    "neostandard": "^0.14.2",
+    "serve": "^14.2.3"
   },
   "dependencies": {
     "yaml": "^2.6.0"
