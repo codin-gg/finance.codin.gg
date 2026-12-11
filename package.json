@@ -17,7 +17,8 @@
     "build-coinbase-intervals": "node bin/build-coinbase-intervals.mjs",
     "build-coinbase-shallow": "node bin/build-coinbase-shallow.mjs",
     "lint:openapi": "redocly lint www/api/openapi.yml",
-    "test": "NODE_V8_COVERAGE=coverage node --test --test-reporter spec --experimental-test-coverage",
+    "lcov": "node --test --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=95 --test-coverage-functions=95 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info",
+    "test": "node --test",
     "watch": "serve www & node --test --test-reporter dot --watch test & wait"
   },
   "author": "Ivo von Putzer Reibegg <ivo.putzer@gmail.com> (https://github.com/ivoputzer)",

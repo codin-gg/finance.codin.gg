@@ -1,7 +1,7 @@
 .npmrc
 .DS_Store
 *todo.md
-coverage
+lcov.info
 node_modules
 www/sitemap.xml
 www/api/
