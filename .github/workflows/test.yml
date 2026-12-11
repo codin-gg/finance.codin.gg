@@ -13,6 +13,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - run: npm run lint:openapi
       - run: npm test
       - run: npx c8 report -r lcov
       - uses: coverallsapp/github-action@v2
