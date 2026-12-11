@@ -6,15 +6,19 @@ info:
   termsOfService: https://finance.codin.gg/terms-of-service.html
   contact:
     email: open-source-software@codin.gg
+  license:
+    name: MIT
+    url: https://spdx.org/licenses/MIT.html
 externalDocs:
   description: Github
   url: https://github.com/codin-gg/finance.codin.gg
+security: []
 servers:
   - description: Production
     url: https://finance.codin.gg/api
   - description: Local
     url: https://127.0.0.1:3000/api
-availableTickers: &tickers
+x-available-tickers: &tickers
   # -	00-usd
   # -	arpa-usd
   # -	bnt-btc
@@ -652,13 +656,13 @@ availableTickers: &tickers
   # -	rly-usd
   # -	sushi-btc
   # -	wampl-usd
-availableFullIntervals: &fullIntervals
+x-available-full-intervals: &fullIntervals
   - 1d
   - 1m
   - 1y
-availablePartialIntervals: &partialIntervals
+x-available-partial-intervals: &partialIntervals
   - 1d
-availableFormats: &formats
+x-available-formats: &formats
   - csv
   - json
 paths:
@@ -677,6 +681,7 @@ paths:
           type: string
           enum: *formats
     get:
+      operationId: listTickers
       tags:
         - List
       summary: yields a list of available tickers and the most recent ohlcv data by interval, and format.
@@ -686,6 +691,8 @@ paths:
           content:
             application/json: {}
             text/csv: {}
+        "404":
+          description: Not found
   "/{ticker}/{interval}.{format}":
     parameters:
       - in: path
@@ -708,6 +715,7 @@ paths:
           type: string
           enum: *formats
     get:
+      operationId: getTickerHistory
       tags:
         - Full
       summary: yields ohlcv data for any valid ticker, interval, and format.
@@ -717,6 +725,8 @@ paths:
           content:
             application/json: {}
             text/csv: {}
+        "404":
+          description: Not found
   "/{ticker}/{year}/{interval}.{format}":
     parameters:
       - in: path
@@ -744,6 +754,7 @@ paths:
           type: string
           enum: *formats
     get:
+      operationId: getTickerYearHistory
       tags:
         - Partial
       summary: yields ohlcv data for any valid ticker, year, interval, and format.
@@ -753,6 +764,8 @@ paths:
           content:
             application/json: {}
             text/csv: {}
+        "404":
+          description: Not found
   "/{ticker}/{year}/{month}/{interval}.{format}":
     parameters:
       - in: path
@@ -785,6 +798,7 @@ paths:
           type: string
           enum: *formats
     get:
+      operationId: getTickerMonthHistory
       tags:
         - Partial
       summary: yields ohlcv data for any valid ticker, year, month, interval, and format.
@@ -794,6 +808,8 @@ paths:
           content:
             application/json: {}
             text/csv: {}
+        "404":
+          description: Not found
   "/{ticker}/{year}/{month}/{day}/{interval}.{format}":
     parameters:
       - in: path
@@ -831,6 +847,7 @@ paths:
           type: string
           enum: *formats
     get:
+      operationId: getTickerDayHistory
       tags:
         - Partial
       summary: yields ohlcv data for any valid ticker, year, month, day, interval, and format.
@@ -840,3 +857,5 @@ paths:
           content:
             application/json: {}
             text/csv: {}
+        "404":
+          description: Not found
