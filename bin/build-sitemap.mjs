@@ -18,7 +18,7 @@ async function generateSitemap (dir, { relative } = path, { stat } = fs) {
   let sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   for await (const file of getAllFiles(dir)) {
     if (['www/sitemap.xml'].includes(file)) continue
-    sitemap += `<url><loc>/${relative(dir, file).replace(/\\/g, '/')}</loc><lastmod>${(await stat(file)).mtime.toISOString().split('T')[0]}</lastmod></url>\n`
+    sitemap += `<url><loc>https://finance.codin.gg/${relative(dir, file).replace(/\\/g, '/')}</loc><lastmod>${(await stat(file)).mtime.toISOString().split('T')[0]}</lastmod></url>\n`
   }
   return sitemap + '</urlset>'
 }
