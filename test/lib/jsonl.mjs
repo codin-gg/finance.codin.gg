@@ -165,16 +165,16 @@ describe('lib/jsonl', () => {
       })
       it('writes buffers directly when false', async () => {
         const unparsedJsonl = new Readable({ objectMode: false })
-        unparsedJsonl.push(JSON.stringify({ foo: 'bar' }) + EOL)
-        unparsedJsonl.push(JSON.stringify({ bar: 'baz' }) + EOL)
+        unparsedJsonl.push(JSON.stringify({ foo: 'bar' }))
         unparsedJsonl.push(null)
 
         const rawJsonLines = writeJsonl({ objectMode: false })
         unparsedJsonl.pipe(rawJsonLines)
 
-        deepEqual(await fromAsync(await unparsedJsonl), [
-          Buffer.from(JSON.stringify({ foo: 'bar' }) + EOL + JSON.stringify({ bar: 'baz' }) + EOL)
-        ])
+        deepEqual(
+          Buffer.concat(await fromAsync(rawJsonLines)),
+          Buffer.from(JSON.stringify({ foo: 'bar' }) + EOL)
+        )
       })
     })
   })
