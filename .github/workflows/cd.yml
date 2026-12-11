@@ -1,26 +1,41 @@
-name: Deploy
+name: CD / Auto-Publish
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: [Test, Schedule]
+    workflows: ['CI / PR Checks', 'Cron']
     types: [completed]
     branches: [main]
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
+
 env:
   TZ: UTC
   LANG: en_US.UTF-8
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.workflow_run.conclusion == 'success' &&
+        (
+          github.event.workflow_run.event == 'push' ||
+          github.event.workflow_run.event == 'schedule' ||
+          github.event.workflow_run.event == 'workflow_dispatch'
+        )
+      )
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
@@ -45,7 +60,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         id: deployment
         with:
-          path: 'www'
+          path: www
+
   deploy:
     needs: build
     environment:
