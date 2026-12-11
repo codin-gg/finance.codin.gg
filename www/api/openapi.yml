@@ -11,7 +11,7 @@ externalDocs:
   url: https://github.com/codin-gg/finance.codin.gg
 servers:
   - description: Production
-    url: https://codin-gg.github.io/finance.codin.gg/api
+    url: https://finance.codin.gg/api
   - description: Local
     url: https://127.0.0.1:3000/api
 availableTickers: &tickers
